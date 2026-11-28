@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NusaData — Statistik Indonesia</title>
+<meta name="description" content="NusaData: angka-angka penting Indonesia — penduduk, ekonomi, ketenagakerjaan, kesehatan, pendidikan, dan wilayah — lengkap dengan sumber dan tahunnya.">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAgUlEQVR4nGPkMtVnoCVgoqnpoxaMWjBqwQiz4NnO7Zv6++Dc+1s2UdmCn79/MzMzWxuQXDKSEEQd8xdUJCbQ0ILD588zMDDYGBrQygIGiCcSEmhowdELF//9+2draEgrCxhIjwmSLTh26dLvP7/ZWVmJVM84WiePWjBqwagFg8ACAHFOIoCNOF1ZAAAAAElFTkSuQmCC">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-mark">Nusa<em>Data</em></span>
+      <p class="tagline">Statistik Indonesia, terbuka untuk semua</p>
+    </div>
+    <div class="year-control">
+      <label for="year-picker">Tahun data</label>
+      <select id="year-picker"></select>
+    </div>
+  </div>
+  <nav class="main-nav" aria-label="Bagian situs">
+    <a href="#/ringkasan">Ringkasan</a>
+    <a href="#/penduduk">Penduduk</a>
+    <a href="#/ekonomi">Ekonomi</a>
+    <a href="#/ketenagakerjaan">Ketenagakerjaan</a>
+    <a href="#/kesehatan">Kesehatan</a>
+    <a href="#/pendidikan">Pendidikan</a>
+    <a href="#/wilayah">Wilayah</a>
+  </nav>
+</header>
+
+<main>
+  <section data-section="ringkasan" aria-labelledby="h-ringkasan">
+    <h1 id="h-ringkasan">Indonesia dalam angka</h1>
+    <p class="lede">Enam indikator kunci Indonesia dalam satu layar. Pilih tahun di atas untuk melihat angka tahun itu; grafik menampilkan deret dari 2020 sampai tahun terpilih.</p>
+    <p class="year-note" id="year-note">Menampilkan angka tahun 2024.</p>
+    <div class="kpi-grid">
+      <article class="kpi-card">
+        <p class="kpi-label">Penduduk</p>
+        <p class="kpi-value" id="kpi-population">281,6 jt</p>
+        <p class="kpi-sub">jiwa, BPS <span data-kpi-year>2024</span></p>
+      </article>
+      <article class="kpi-card accent">
+        <p class="kpi-label">Pertumbuhan ekonomi</p>
+        <p class="kpi-value" id="kpi-growth">5,03%</p>
+        <p class="kpi-sub">tahunan, BPS <span data-kpi-year>2024</span></p>
+      </article>
+      <article class="kpi-card">
+        <p class="kpi-label">Inflasi</p>
+        <p class="kpi-value" id="kpi-inflation">1,57%</p>
+        <p class="kpi-sub">tahunan, BPS <span data-kpi-year>2024</span></p>
+      </article>
+      <article class="kpi-card">
+        <p class="kpi-label">Pengangguran terbuka</p>
+        <p class="kpi-value" id="kpi-unemployment">4,91%</p>
+        <p class="kpi-sub">Agustus, BPS <span data-kpi-year>2024</span></p>
+      </article>
+      <article class="kpi-card accent">
+        <p class="kpi-label">Penduduk miskin</p>
+        <p class="kpi-value" id="kpi-poverty">8,57%</p>
+        <p class="kpi-sub">September, BPS <span data-kpi-year>2024</span></p>
+      </article>
+      <article class="kpi-card">
+        <p class="kpi-label">Indeks Pembangunan Manusia</p>
+        <p class="kpi-value" id="kpi-hdi">75,02</p>
+        <p class="kpi-sub">skala 0–100, BPS <span data-kpi-year>2024</span></p>
+      </article>
+    </div>
+    <div class="chart-block">
+      <div class="chart-head">
+        <h3>Jumlah penduduk Indonesia, 2020–2024</h3>
+        <button type="button" class="chart-toggle" data-chart-toggle="population">Tampilkan batang</button>
+      </div>
+      <div id="population-chart"></div>
+      <p class="source">Sumber: BPS, estimasi pertengahan tahun, dalam juta jiwa.</p>
+    </div>
+    <div class="callout">
+      <p><strong>Sorotan 2024.</strong> Penduduk Indonesia mencapai 281,6 juta jiwa dan ekonomi tumbuh 5,03%, sementara pengangguran turun ke 4,91% — terendah dalam lima tahun terakhir — dan kemiskinan turun ke 8,57%.</p>
+      <p><strong>Apa yang bisa dilakukan di sini.</strong> Buka <a href="#/penduduk">Penduduk</a> untuk struktur umur, <a href="#/ekonomi">Ekonomi</a> untuk PDB dan inflasi, dan <a href="#/wilayah">Wilayah</a> untuk membandingkan 38 provinsi.</p>
+    </div>
+    <p class="method">Cara membaca: semua angka di situs ini dibulatkan agar mudah dibandingkan. Setiap kartu dan grafik menyebut sumber dan tahunnya. Angka provinsi adalah perkiraan pertengahan tahun yang dibulatkan ke 0,1 juta jiwa.</p>
+  </section>
+
+  <section data-section="penduduk" aria-labelledby="h-penduduk" hidden>
+    <h1 id="h-penduduk">Penduduk</h1>
+    <p class="lede">Indonesia adalah negara berpenduduk terbesar keempat di dunia. Penduduknya tumbuh sekitar 0,8–1,0% per tahun, dan sebagian besar berada di usia kerja.</p>
+    <div class="fact-list">
+      <div class="fact"><strong>281,6 juta jiwa</strong><span>Jumlah penduduk, BPS 2024</span></div>
+      <div class="fact"><strong>147 jiwa/km²</strong><span>Kepadatan penduduk, BPS 2024</span></div>
+      <div class="fact"><strong>1,9 juta km²</strong><span>Luas daratan, BPS 2024</span></div>
+      <div class="fact"><strong>±17.500 pulau</strong><span>Jumlah pulau, BPS 2024</span></div>
+    </div>
+    <div class="chart-block">
+      <div class="chart-head">
+        <h3>Jumlah penduduk, 2020 sampai tahun terpilih</h3>
+        <button type="button" class="chart-toggle" data-chart-toggle="population">Tampilkan batang</button>
+      </div>
+      <div id="population-chart-dup"></div>
+      <p class="source">Sumber: BPS, estimasi pertengahan tahun, dalam juta jiwa.</p>
+    </div>
+    <div class="chart-block">
+      <div class="chart-head"><h3>Struktur umur penduduk</h3></div>
+      <div id="age-chart"></div>
+      <p class="source">Sumber: Bank Dunia, 2023 (dibulatkan). Sekitar 69% penduduk berada pada usia kerja 15–64 tahun — ini yang disebut bonus demografi.</p>
+    </div>
+    <p class="method">Catatan: grafik penduduk di bagian ini mengikuti pemilih tahun yang sama dengan di Ringkasan.</p>
+  </section>
+
+  <section data-section="ekonomi" aria-labelledby="h-ekonomi" hidden>
+    <h1 id="h-ekonomi">Ekonomi</h1>
+    <p class="lede">Ekonomi Indonesia adalah yang terbesar di Asia Tenggara. Setelah kontraksi pada 2020, pertumbuhan kembali ke sekitar 5% per tahun.</p>
+    <div class="fact-list">
+      <div class="fact"><strong id="fact-gdp-rupiah">Rp22.139 triliun</strong><span>PDB harga berlaku, BPS 2024</span></div>
+      <div class="fact"><strong id="fact-gdp-usd">US$1,37 triliun</strong><span>PDB nominal, Bank Dunia 2023</span></div>
+      <div class="fact"><strong id="fact-gdp-capita">US$4.900</strong><span>PDB per kapita, Bank Dunia 2023</span></div>
+    </div>
+    <div class="chart-block">
+      <div class="chart-head">
+        <h3>Pertumbuhan ekonomi tahunan (%)</h3>
+        <button type="button" class="chart-toggle" data-chart-toggle="growth">Tampilkan garis</button>
+      </div>
+      <div id="growth-chart"></div>
+      <p class="source">Sumber: BPS, pertumbuhan PDB riil tahunan. Tahun 2020 ekonomi terkontraksi 2,07% karena pandemi.</p>
+    </div>
+    <div class="chart-block">
+      <div class="chart-head">
+        <h3>Inflasi tahunan (%)</h3>
+        <button type="button" class="chart-toggle" data-chart-toggle="inflation">Tampilkan batang</button>
+      </div>
+      <div id="inflation-chart"></div>
+      <p class="source">Sumber: BPS, inflasi Desember ke Desember. Inflasi melonjak ke 5,51% pada 2022 lalu kembali ke 1,57% pada 2024.</p>
+    </div>
+  </section>
+
+  <section data-section="ketenagakerjaan" aria-labelledby="h-ketenagakerjaan" hidden>
+    <h1 id="h-ketenagakerjaan">Ketenagakerjaan</h1>
+    <p class="lede">Sekitar 152 juta orang Indonesia bekerja atau mencari kerja. Pengangguran turun setiap tahun sejak 2020, tetapi sebagian besar pekerja masih berada di sektor informal.</p>
+    <div class="fact-list">
+      <div class="fact"><strong id="fact-labour">Sekitar 152 juta jiwa</strong><span>Angkatan kerja, BPS Agustus 2024</span></div>
+      <div class="fact"><strong id="fact-participation">Sekitar 71%</strong><span>Tingkat partisipasi angkatan kerja, BPS Agustus 2024</span></div>
+      <div class="fact"><strong id="fact-informal">Sekitar 59%</strong><span>Pekerja di sektor informal, BPS Agustus 2024</span></div>
+    </div>
+    <div class="chart-block">
+      <div class="chart-head">
+        <h3>Tingkat pengangguran terbuka (%), Agustus</h3>
+        <button type="button" class="chart-toggle" data-chart-toggle="unemployment">Tampilkan batang</button>
+      </div>
+      <div id="unemployment-chart"></div>
+      <p class="source">Sumber: BPS, Survei Angkatan Kerja Nasional, Agustus setiap tahun. Pengangguran tertinggi pada 2020 (7,07%) dan terendah pada 2024 (4,91%).</p>
+    </div>
+    <div class="callout">
+      <p><strong>Yang perlu diperhatikan.</strong> Turunnya pengangguran belum berarti semua pekerjaan formal: sekitar 59% pekerja masih informal, tanpa jaminan kerja yang sama seperti pekerja formal.</p>
+    </div>
+  </section>
+
+  <section data-section="kesehatan" aria-labelledby="h-kesehatan" hidden>
+    <h1 id="h-kesehatan">Kesehatan</h1>
+    <p class="lede">Harapan hidup orang Indonesia sekitar 74 tahun. Tantangan terbesarnya adalah stunting pada balita, yang meski menurun masih dialami hampir satu dari lima anak.</p>
+    <div class="fact-list">
+      <div class="fact"><strong id="fact-life">Sekitar 74 tahun</strong><span>Angka harapan hidup, BPS 2024</span></div>
+      <div class="fact"><strong>19,8%</strong><span>Prevalensi stunting balita, SSGI 2024</span></div>
+    </div>
+    <div class="chart-block">
+      <div class="chart-head">
+        <h3>Prevalensi stunting balita (%)</h3>
+        <button type="button" class="chart-toggle" data-chart-toggle="stunting">Tampilkan garis</button>
+      </div>
+      <div id="stunting-chart"></div>
+      <p class="source">Sumber: Survei Status Gizi Indonesia (SSGI), Kementerian Kesehatan. Stunting turun dari 24,4% pada 2021 menjadi 19,8% pada 2024.</p>
+    </div>
+    <div class="callout">
+      <p><strong>Apa itu stunting?</strong> Stunting adalah kondisi anak tumbuh lebih pendek dari standar usianya akibat kekurangan gizi kronis. Dampaknya bertahan lama: pada belajar, kesehatan, dan produktivitas saat dewasa.</p>
+    </div>
+  </section>
+
+  <section data-section="pendidikan" aria-labelledby="h-pendidikan" hidden>
+    <h1 id="h-pendidikan">Pendidikan</h1>
+    <p class="lede">Hampir semua orang dewasa Indonesia bisa membaca dan menulis, dan rata-rata lama sekolah mencapai sekitar 9 tahun. Indeks Pembangunan Manusia naik setiap tahun sejak 2020.</p>
+    <div class="fact-list">
+      <div class="fact"><strong id="fact-literacy">Sekitar 96%</strong><span>Angka melek huruf penduduk 15+, BPS 2023</span></div>
+      <div class="fact"><strong id="fact-schooling">Sekitar 9 tahun</strong><span>Rata-rata lama sekolah, BPS 2024</span></div>
+      <div class="fact"><strong>75,02</strong><span>Indeks Pembangunan Manusia, BPS 2024</span></div>
+    </div>
+    <div class="chart-block">
+      <div class="chart-head">
+        <h3>Indeks Pembangunan Manusia (skala 0–100)</h3>
+        <button type="button" class="chart-toggle" data-chart-toggle="human-development">Tampilkan batang</button>
+      </div>
+      <div id="human-development-chart"></div>
+      <p class="source">Sumber: BPS. IPM menggabungkan kesehatan, pendidikan, dan standar hidup layak. Kenaikan terbesar terjadi pada 2023, dari 72,91 menjadi 74,39.</p>
+    </div>
+  </section>
+
+  <section data-section="wilayah" aria-labelledby="h-wilayah" hidden>
+    <h1 id="h-wilayah">Wilayah</h1>
+    <p class="lede">Indonesia punya 38 provinsi. Lebih dari separuh penduduk tinggal di Pulau Jawa, dan Jawa Barat adalah provinsi terpadat penduduknya. Cari provinsi atau urutkan tabel dengan mengeklik judul kolom.</p>
+    <div class="chart-block">
+      <div class="chart-head"><h3>Lima provinsi dengan penduduk terbanyak, 2024</h3></div>
+      <div id="top-provinces-chart"></div>
+      <p class="source">Sumber: BPS, perkiraan pertengahan 2024, dalam juta jiwa.</p>
+    </div>
+    <div class="region-tools">
+      <label for="province-search">Cari provinsi atau pulau</label>
+      <input type="search" id="province-search" placeholder="misalnya Jawa atau Papua" autocomplete="off">
+      <button type="button" id="province-clear">Hapus pencarian</button>
+      <span class="region-count" id="province-count">Menampilkan 38 dari 38 provinsi</span>
+    </div>
+    <div class="table-wrap">
+      <table id="province-table">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col" data-sort="name">Provinsi</th>
+            <th scope="col" data-sort="island">Pulau / kawasan</th>
+            <th scope="col" class="num" data-sort="population">Penduduk (juta jiwa)</th>
+            <th scope="col" class="num">Pangsa nasional</th>
+          </tr>
+        </thead>
+        <tbody id="province-rows"></tbody>
+      </table>
+    </div>
+    <p class="source" id="province-source">Sumber: BPS, perkiraan pertengahan 2024.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p><strong>NusaData</strong> — situs statistik orisinal tentang Indonesia, dibuat untuk pembaca yang mencari angka yang bisa dipercaya.</p>
+  <p>Sumber angka: Badan Pusat Statistik (BPS), Bank Dunia, dan Survei Status Gizi Indonesia (SSGI) Kementerian Kesehatan. Setiap angka menyebut sumber dan tahunnya di tempatnya. Situs ini bekerja tanpa jaringan dan tanpa pelacakan.</p>
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
